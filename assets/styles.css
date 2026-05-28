@@ -1,0 +1,458 @@
+/* ── FINAL PROJECT DASHBOARD STYLES ──────────────────────────────────────── */
+/*
+   Structure:
+   1.  CSS variables & reset
+   2.  Body
+   3.  Themes (light / deep / parchment)
+   4.  Hero header
+   5.  Main two-column grid
+   6.  Control panel (left column)
+       6a. Labels & section headings
+       6b. Family dropdown
+       6c. Bubble-size radio (segmented control)
+       6d. Theme radio options
+       6e. Locked axis badge  ← CHANGE 2
+       6f. Data note / tip card
+   7.  Content panel (right column)
+   8.  Metric cards row
+   9.  Folder tabs
+   10. Narrative cards (before / after chart)
+   11. Plot frame wrapper
+   12. Frontier callout card  ← CHANGE 1
+   13. Deep theme overrides
+   14. Parchment theme overrides
+   15. Responsive breakpoints
+*/
+
+/* ── 1. VARIABLES & RESET ─────────────────────────────────────────────────── */
+:root {
+    --font-main:    Inter, "Segoe UI", Arial, sans-serif;
+    --radius-lg:    26px;
+    --radius-md:    18px;
+    --shadow-soft:  0 18px 50px rgba(21,35,55,0.12);
+    --shadow-tight: 0 8px 24px rgba(21,35,55,0.10);
+}
+* { box-sizing: border-box; }
+
+/* ── 2. BODY ──────────────────────────────────────────────────────────────── */
+body {
+    margin: 0;
+    font-family: var(--font-main);
+    color: #18202b;
+    background: #eef2f7;
+}
+
+/* ── 3. THEMES ────────────────────────────────────────────────────────────── */
+/* The theme class is toggled on #app-shell by the update_theme callback. */
+
+.app-shell {
+    min-height: 100vh;
+    padding: 28px;
+    transition: background 0.35s, color 0.35s;
+}
+
+.theme-light {
+    background: radial-gradient(circle at top left, rgba(81,142,255,0.15), transparent 32%),
+                linear-gradient(135deg, #eef3f8 0%, #f8fafc 50%, #e9eef7 100%);
+    color: #18202b;
+}
+
+.theme-deep {
+    background: radial-gradient(circle at top right, rgba(56,189,248,0.2), transparent 30%),
+                linear-gradient(135deg, #07111f 0%, #101827 50%, #1b2435 100%);
+    color: #f8fafc;
+}
+
+.theme-parchment {
+    background: radial-gradient(circle at top left, rgba(180,122,54,0.14), transparent 28%),
+                linear-gradient(135deg, #f3ead8 0%, #fbf7ef 60%, #eadcc2 100%);
+    color: #2b2418;
+}
+
+/* ── 4. HERO ──────────────────────────────────────────────────────────────── */
+.hero {
+    max-width: 1500px;
+    margin: 0 auto 22px;
+    padding: 44px 48px;
+    border-radius: var(--radius-lg);
+    background: rgba(255,255,255,0.76);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(255,255,255,0.62);
+}
+
+/* "UChicago · DIGS 30004 · Spring 2026" eyebrow line */
+.eyebrow {
+    margin: 0 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 800;
+    font-size: 0.78rem;
+    color: #3867d6;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4.5vw, 4.2rem);
+    line-height: 0.97;
+    letter-spacing: -0.055em;
+}
+
+.hero-subtitle {
+    max-width: 820px;
+    font-size: 1.12rem;
+    line-height: 1.65;
+    margin: 20px 0 0;
+    color: #526071;
+}
+
+/* ── 5. MAIN GRID ─────────────────────────────────────────────────────────── */
+/* Two-column layout: fixed 300px control panel + fluid content area. */
+.main-grid {
+    max-width: 1500px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* ── 6. CONTROL PANEL ─────────────────────────────────────────────────────── */
+/* Sticky: stays in view as the user scrolls through long chart content. */
+.control-panel {
+    position: sticky;
+    top: 20px;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    background: rgba(255,255,255,0.82);
+    box-shadow: var(--shadow-tight);
+    border: 1px solid rgba(255,255,255,0.72);
+}
+
+.control-panel h2 {
+    margin-top: 0;
+    letter-spacing: -0.03em;
+    font-size: 1.2rem;
+}
+
+/* ── 6a. Labels & section headings ──────────────────────────────────────── */
+
+/* Field label (e.g. "X AXIS — CAPABILITY METRIC") */
+.control-label {
+    display: block;
+    margin: 16px 0 6px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Section heading in blue (e.g. "SCATTER CONTROLS") */
+.section-label {
+    margin: 18px 0 2px;
+    font-weight: 800;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #3867d6;
+}
+
+/* Thin horizontal rule separating control sections */
+.divider {
+    border: none;
+    border-top: 1px solid rgba(148,163,184,0.22);
+    margin: 18px 0;
+}
+
+/* ── 6b. Family dropdown ────────────────────────────────────────────────── */
+.family-dropdown .Select-control { font-size: 0.85rem; }
+
+/* ── 6c. Bubble-size radio (segmented pill style) ───────────────────────── */
+.segmented-control {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 4px;
+}
+
+.segmented-label {
+    display: block;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.62);
+    border: 1px solid rgba(120,132,155,0.25);
+    cursor: pointer;
+    font-size: 0.84rem;
+}
+
+.segmented-input { margin-right: 7px; }
+
+/* ── 6d. Theme radio options ────────────────────────────────────────────── */
+.theme-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.theme-options label {
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.62);
+    border: 1px solid rgba(120,132,155,0.22);
+    cursor: pointer;
+    font-size: 0.84rem;
+}
+
+/* ── 6e. Locked axis badge (CHANGE 2) ───────────────────────────────────── */
+/*
+   Replaces the Y-axis dropdown. Communicates that IFEval is the fixed safety
+   proxy without offering a misleading dropdown of non-safety benchmarks.
+*/
+.axis-locked-badge {
+    padding: 9px 14px;
+    border-radius: var(--radius-md);
+    background: rgba(56, 103, 214, 0.08);
+    border: 1px solid rgba(56, 103, 214, 0.22);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #3867d6;
+    letter-spacing: 0.01em;
+}
+
+/* ── 6f. Data note / tip card ───────────────────────────────────────────── */
+.tip-card {
+    margin-top: 22px;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: rgba(59,130,246,0.08);
+    border: 1px solid rgba(59,130,246,0.18);
+}
+
+.tip-card h3 { margin: 0 0 6px; font-size: 0.88rem; }
+.tip-card p  { margin: 0; font-size: 0.82rem; line-height: 1.55; color: #475569; }
+
+/* ── 7. CONTENT PANEL ─────────────────────────────────────────────────────── */
+.content-panel { display: grid; gap: 22px; }
+
+/* ── 8. METRIC CARDS ──────────────────────────────────────────────────────── */
+/* Four KPI cards displayed above the chart area; context-sensitive per tab. */
+.metric-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.metric-card {
+    padding: 20px 22px;
+    border-radius: var(--radius-lg);
+    background: rgba(255,255,255,0.82);
+    box-shadow: var(--shadow-tight);
+    border: 1px solid rgba(255,255,255,0.70);
+}
+
+.metric-label {
+    margin: 0;
+    font-weight: 800;
+    font-size: 0.8rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.metric-card h3 {
+    margin: 8px 0 5px;
+    font-size: 1.75rem;
+    letter-spacing: -0.045em;
+}
+
+.metric-note {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+
+/* ── 9. FOLDER TABS ───────────────────────────────────────────────────────── */
+.folder-card {
+    border-radius: var(--radius-lg);
+    background: rgba(255,255,255,0.82);
+    box-shadow: var(--shadow-tight);
+    border: 1px solid rgba(255,255,255,0.70);
+    overflow: hidden;
+}
+
+.folder-heading { padding: 26px 28px 6px; }
+.folder-heading h2 { margin: 0; letter-spacing: -0.03em; font-size: 1.2rem; }
+.folder-heading p  { margin: 4px 0 0; color: #64748b; font-size: 0.9rem; }
+
+.folder-tabs { padding: 0 22px; }
+
+/* Inactive tab */
+.folder-tab {
+    border: 1px solid rgba(100,116,139,0.20) !important;
+    border-bottom: none !important;
+    border-radius: 14px 14px 0 0 !important;
+    padding: 12px 18px !important;
+    font-weight: 700 !important;
+    font-size: 0.88rem !important;
+    background: rgba(226,232,240,0.52) !important;
+    color: #475569 !important;
+}
+
+/* Active tab — blue top border signals selection */
+.folder-tab--selected {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border-top: 3px solid #3867d6 !important;
+}
+
+/* Padding inside the tab body */
+.tab-content { padding: 4px 26px 28px; }
+
+/* ── 10. NARRATIVE CARDS ──────────────────────────────────────────────────── */
+/* Before-chart context paragraph */
+.plot-narrative {
+    padding: 18px 20px;
+    margin: 10px 0 14px;
+    border-radius: var(--radius-md);
+    background: rgba(248,250,252,0.88);
+    border: 1px solid rgba(148,163,184,0.18);
+    line-height: 1.65;
+    font-size: 0.95rem;
+}
+
+/* After-chart takeaway paragraph — green tint to signal conclusion */
+.plot-narrative.after {
+    margin-top: 14px;
+    background: rgba(236,253,245,0.72);
+    border-color: rgba(16,185,129,0.22);
+}
+
+/* ── 11. PLOT FRAME ───────────────────────────────────────────────────────── */
+/* Wraps every dcc.Graph to give it rounded corners and a subtle shadow. */
+.plot-frame {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: rgba(255,255,255,0.88);
+    box-shadow: 0 6px 18px rgba(15,23,42,0.07);
+}
+
+/* ── 12. FRONTIER CALLOUT CARD (CHANGE 1) ────────────────────────────────── */
+/*
+   Replaces the unreadable frontier strip chart.
+   Surfaces the audit-gap finding as a narrative callout below the scatter.
+   Red-tinted to signal a gap / warning rather than a neutral data point.
+*/
+.frontier-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 16px 0 4px;
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    background: rgba(239, 68, 68, 0.07);
+    border: 1px solid rgba(239, 68, 68, 0.22);
+    font-size: 0.93rem;
+    line-height: 1.6;
+    color: #374151;
+}
+
+/* Warning icon column */
+.frontier-callout-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* ── 13. DEEP THEME OVERRIDES ─────────────────────────────────────────────── */
+.theme-deep .hero,
+.theme-deep .control-panel,
+.theme-deep .metric-card,
+.theme-deep .folder-card {
+    background: rgba(15,23,42,0.84);
+    border-color: rgba(148,163,184,0.2);
+    color: #f8fafc;
+}
+
+.theme-deep .hero-subtitle,
+.theme-deep .tip-card p,
+.theme-deep .metric-note { color: #cbd5e1; }
+
+.theme-deep .plot-narrative {
+    background: rgba(30,41,59,0.72);
+    border-color: rgba(148,163,184,0.15);
+    color: #cbd5e1;
+}
+
+.theme-deep .plot-narrative.after { background: rgba(6,78,59,0.38); }
+
+.theme-deep .folder-tab {
+    background: rgba(30,41,59,0.82) !important;
+    color: #cbd5e1 !important;
+}
+
+.theme-deep .folder-tab--selected {
+    background: rgba(15,23,42,0.95) !important;
+    color: #fff !important;
+}
+
+.theme-deep .segmented-label,
+.theme-deep .theme-options label {
+    background: rgba(30,41,59,0.88);
+    border-color: rgba(148,163,184,0.22);
+    color: #e2e8f0;
+}
+
+/* Locked axis badge in deep theme */
+.theme-deep .axis-locked-badge {
+    background: rgba(56, 103, 214, 0.18);
+    border-color: rgba(56, 103, 214, 0.35);
+    color: #93b4ff;
+}
+
+/* Frontier callout in deep theme */
+.theme-deep .frontier-callout {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #f1f5f9;
+}
+
+/* ── 14. PARCHMENT THEME OVERRIDES ───────────────────────────────────────── */
+.theme-parchment .hero,
+.theme-parchment .control-panel,
+.theme-parchment .metric-card,
+.theme-parchment .folder-card {
+    background: rgba(255,251,240,0.84);
+    border-color: rgba(120,82,39,0.14);
+}
+
+.theme-parchment .eyebrow { color: #92400e; }
+
+.theme-parchment .folder-tab--selected {
+    border-top-color: #92400e !important;
+}
+
+/* Locked axis badge in parchment theme */
+.theme-parchment .axis-locked-badge {
+    background: rgba(146, 64, 14, 0.08);
+    border-color: rgba(146, 64, 14, 0.22);
+    color: #92400e;
+}
+
+/* ── 15. RESPONSIVE BREAKPOINTS ───────────────────────────────────────────── */
+
+/* Tablet: stack control panel above content */
+@media (max-width: 1100px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .control-panel { position: relative; top: 0; }
+    .metric-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .app-shell { padding: 12px; }
+    .hero { padding: 24px; }
+    .metric-row { grid-template-columns: 1fr; }
+}
